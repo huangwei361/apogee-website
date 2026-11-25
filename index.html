@@ -46,7 +46,7 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 }
 .hero-overlay {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, rgba(0,0,5,0.5) 0%, rgba(0,0,5,0.7) 50%, rgba(0,0,5,0.95) 100%);
+  background: linear-gradient(180deg, rgba(0,0,5,0.3) 0%, rgba(0,0,5,0.4) 40%, rgba(0,0,5,0.6) 70%, rgba(0,0,5,0.95) 100%);
   z-index: -1;
 }
 .hero-title {
@@ -72,6 +72,35 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
   width: 120px; height: 2px;
   background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
   margin: 30px auto; box-shadow: 0 0 10px #00e5ff;
+}
+
+/* Parallax background sections */
+.parallax-bg {
+  position: relative; z-index: 1;
+  height: 50vh; min-height: 350px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; text-align: center;
+}
+.parallax-bg-img {
+  position: absolute; top: -20%; left: 0; width: 100%; height: 140%;
+  object-fit: cover; z-index: -2;
+  will-change: transform;
+}
+.parallax-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,5,0.6) 0%, rgba(0,0,5,0.3) 50%, rgba(0,0,5,0.6) 100%);
+  z-index: -1;
+}
+.parallax-text {
+  font-size: clamp(24px, 4vw, 48px); font-weight: 700;
+  letter-spacing: 8px; color: #fff;
+  text-shadow: 0 0 30px #00e5ff88, 0 0 60px #bf00ff44;
+  max-width: 800px; line-height: 1.6;
+}
+.parallax-text small {
+  display: block; font-size: 14px; letter-spacing: 4px;
+  color: #00e5ff; opacity: .7; margin-top: 12px;
+  font-weight: 400;
 }
 
 .section { position: relative; z-index: 1; padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
@@ -119,7 +148,12 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 }
 
 /* Competitor Section */
-.compete-section { background: rgba(10,0,0,0.3); max-width: 100%; }
+.compete-section { background: rgba(10,0,0,0.3); max-width: 100%; position: relative; }
+.compete-section::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: url('assets/images/section-bg-tech.jpg') center/cover no-repeat;
+  opacity: 0.08; z-index: -1;
+}
 .compete-inner { max-width: 1200px; margin: 0 auto; }
 .compete-intro {
   max-width: 800px; margin: 0 auto 48px; text-align: center;
@@ -187,7 +221,7 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 .sat-section { position: relative; max-width: 100%; }
 .sat-bg {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  object-fit: cover; z-index: -2; opacity: 0.15;
+  object-fit: cover; z-index: -2; opacity: 0.25;
 }
 .sat-inner { max-width: 1200px; margin: 0 auto; }
 .sat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
@@ -368,6 +402,16 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
   </div>
 </section>
 
+<!-- 视差背景 · 技术 -->
+<div class="parallax-bg">
+  <img class="parallax-bg-img" src="assets/images/section-bg-tech.jpg" alt="">
+  <div class="parallax-overlay"></div>
+  <div class="parallax-text">
+    每一次点火，都是对极限的挑战
+    <small>EVERY IGNITION PUSHES THE BOUNDARY</small>
+  </div>
+</div>
+
 <!-- 竞品对标 · 星舰V4 -->
 <section class="section compete-section" id="compete">
   <div class="compete-inner">
@@ -438,7 +482,7 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
 <!-- 卫星业务 -->
 <section class="section sat-section" id="satellite">
-  <img class="sat-bg" src="assets/images/satellite-constellation.jpg" alt="">
+  <img class="sat-bg" src="assets/images/section-bg-satellite.jpg" alt="">
   <div class="sat-inner">
     <h2 class="section-title">卫星业务</h2>
     <div class="sat-grid">
