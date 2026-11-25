@@ -1,0 +1,619 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APOGEE 远地点太空科技 - 商业航天集团</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #000005;
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  overflow-x: hidden;
+}
+canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
+
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  background: rgba(0,0,5,0.92);
+  border-bottom: 1px solid #00e5ff;
+  box-shadow: 0 0 18px #00e5ff44, 0 0 8px #bf00ff44;
+  display: flex; align-items: center; padding: 0 40px; height: 60px;
+}
+.nav-logo {
+  font-size: 22px; font-weight: 900; letter-spacing: 4px;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-right: auto;
+}
+.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-links a {
+  color: #00e5ff; text-decoration: none; font-size: 13px;
+  letter-spacing: 1px; transition: color .3s, text-shadow .3s;
+}
+.nav-links a:hover { color: #ff006e; text-shadow: 0 0 10px #ff006e; }
+
+/* Hero with background image */
+.hero {
+  position: relative; z-index: 1;
+  height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.hero-bg-img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2;
+}
+.hero-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,5,0.5) 0%, rgba(0,0,5,0.7) 50%, rgba(0,0,5,0.95) 100%);
+  z-index: -1;
+}
+.hero-title {
+  font-size: clamp(64px, 12vw, 160px); font-weight: 900; letter-spacing: 16px;
+  background: linear-gradient(135deg, #00e5ff 0%, #bf00ff 50%, #ff006e 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px #00e5ff88) drop-shadow(0 0 60px #bf00ff55);
+  animation: glow-pulse 3s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse {
+  0%   { filter: drop-shadow(0 0 20px #00e5ff88) drop-shadow(0 0 40px #bf00ff44); }
+  100% { filter: drop-shadow(0 0 40px #00e5ffcc) drop-shadow(0 0 80px #bf00ff88); }
+}
+.hero-sub {
+  margin-top: 20px; font-size: clamp(14px, 2vw, 22px);
+  color: #00e5ff; letter-spacing: 6px; opacity: .85; text-shadow: 0 0 12px #00e5ff;
+}
+.hero-tagline {
+  margin-top: 16px; font-size: 16px; color: #bf00ff;
+  letter-spacing: 3px; opacity: .8;
+}
+.glitch-line {
+  width: 120px; height: 2px;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
+  margin: 30px auto; box-shadow: 0 0 10px #00e5ff;
+}
+
+.section { position: relative; z-index: 1; padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-size: 36px; font-weight: 900; letter-spacing: 4px; text-align: center; margin-bottom: 60px;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px #00e5ff88);
+}
+.section-title::after {
+  content: ''; display: block; width: 80px; height: 2px;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff);
+  margin: 14px auto 0; box-shadow: 0 0 8px #00e5ff;
+}
+
+/* Rocket cards with images */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.card {
+  background: rgba(0,5,20,0.85); border: 1px solid rgba(0,229,255,0.18);
+  border-radius: 4px; overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  position: relative;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
+  opacity: 0; transition: opacity .35s; z-index: 2;
+}
+.card:hover { transform: translateY(-10px); border-color: #00e5ff; }
+.card:hover::before { opacity: 1; }
+.card:hover { box-shadow: 0 0 30px #00e5ff44, 0 8px 40px rgba(0,0,0,0.6); }
+.card-img {
+  width: 100%; height: 200px; object-fit: cover;
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+}
+.card-body { padding: 28px; }
+.card-icon { font-size: 32px; margin-bottom: 12px; }
+.card-title { font-size: 20px; font-weight: 700; color: #00e5ff; margin-bottom: 6px; letter-spacing: 2px; }
+.card-subtitle { font-size: 12px; color: rgba(191,0,255,0.7); letter-spacing: 2px; margin-bottom: 12px; }
+.card-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
+.card-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.stat-chip {
+  background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
+  padding: 4px 10px; border-radius: 3px; font-size: 11px; color: #00e5ff; letter-spacing: 1px;
+}
+
+/* Competitor Section */
+.compete-section { background: rgba(10,0,0,0.3); max-width: 100%; }
+.compete-inner { max-width: 1200px; margin: 0 auto; }
+.compete-intro {
+  max-width: 800px; margin: 0 auto 48px; text-align: center;
+  font-size: 15px; color: rgba(255,255,255,0.7); line-height: 2;
+}
+.compete-images {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  max-width: 900px; margin: 0 auto 48px;
+}
+.compete-img-card {
+  position: relative; border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(0,229,255,0.15);
+}
+.compete-img-card img {
+  width: 100%; height: 280px; object-fit: cover; display: block;
+}
+.compete-img-card .label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 16px; font-size: 14px; font-weight: 700; letter-spacing: 2px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+}
+.compete-img-card.v4 .label { color: #ff006e; }
+.compete-img-card.ours .label { color: #00e5ff; }
+.compete-img-card .spec {
+  font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.6);
+  margin-top: 4px; letter-spacing: 1px;
+}
+
+.compete-table-wrap {
+  max-width: 960px; margin: 0 auto 48px; overflow-x: auto;
+}
+.compete-table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.compete-table th {
+  background: rgba(0,229,255,0.1); color: #00e5ff; padding: 12px 16px;
+  text-align: center; letter-spacing: 1px; border-bottom: 2px solid rgba(0,229,255,0.3);
+}
+.compete-table th:first-child { text-align: left; }
+.compete-table th.v4-col { color: #ff006e; background: rgba(255,0,110,0.08); border-bottom-color: #ff006e; }
+.compete-table td {
+  padding: 10px 16px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.7);
+}
+.compete-table td:first-child { text-align: left; color: #00e5ff; font-weight: 600; }
+.compete-table tr:hover td { background: rgba(0,229,255,0.03); }
+.compete-table .highlight { color: #ff006e; font-weight: 700; }
+.compete-table .our-highlight { color: #00e5ff; font-weight: 700; }
+
+.strategy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
+.strategy-card {
+  background: rgba(0,5,20,0.85); border-radius: 4px; padding: 28px 24px;
+  border-left: 3px solid #ff006e;
+  transition: transform .3s, box-shadow .3s;
+}
+.strategy-card:hover { transform: translateX(6px); box-shadow: 0 0 16px #ff006e33; }
+.strategy-card.ours { border-left-color: #00e5ff; }
+.strategy-card.ours:hover { box-shadow: 0 0 16px #00e5ff33; }
+.strategy-card h4 { font-size: 16px; margin-bottom: 8px; letter-spacing: 2px; }
+.strategy-card.v4 h4 { color: #ff006e; }
+.strategy-card.ours h4 { color: #00e5ff; }
+.strategy-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+/* Satellite with bg image */
+.sat-section { position: relative; max-width: 100%; }
+.sat-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2; opacity: 0.15;
+}
+.sat-inner { max-width: 1200px; margin: 0 auto; }
+.sat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+.sat-card {
+  background: rgba(0,5,20,0.85); border: 1px solid rgba(0,229,255,0.15);
+  border-radius: 4px; padding: 36px 28px; text-align: center;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.sat-card:hover { transform: translateY(-8px); box-shadow: 0 0 25px #bf00ff44; border-color: #00e5ff; }
+.sat-card-icon { font-size: 42px; margin-bottom: 18px; }
+.sat-card-title { font-size: 18px; font-weight: 700; color: #00e5ff; margin-bottom: 12px; letter-spacing: 2px; }
+.sat-card-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+/* Tech with images */
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.tech-item {
+  background: rgba(0,5,20,0.85); border: 1px solid rgba(191,0,255,0.2);
+  border-radius: 4px; overflow: hidden;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.tech-item:hover { transform: translateY(-8px); box-shadow: 0 0 25px #bf00ff55; }
+.tech-item-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid rgba(191,0,255,0.15); }
+.tech-item-body { padding: 28px 24px; }
+.tech-item h3 { color: #bf00ff; font-size: 18px; letter-spacing: 2px; margin-bottom: 12px; }
+.tech-item p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.8; }
+
+/* Strategy Timeline */
+.strategy-list { list-style: none; max-width: 820px; margin: 0 auto; }
+.strategy-list li {
+  padding: 20px 28px; margin-bottom: 14px;
+  background: rgba(0,5,20,0.8); border-left: 3px solid #ff006e;
+  color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.8;
+  transition: transform .3s, box-shadow .3s;
+}
+.strategy-list li:hover { transform: translateX(8px); box-shadow: 0 0 16px #ff006e44; }
+.phase-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 3px;
+  font-size: 11px; letter-spacing: 2px; margin-right: 8px;
+  background: rgba(0,229,255,0.1); color: #00e5ff; border: 1px solid rgba(0,229,255,0.25);
+}
+
+/* Financial */
+.financials { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.fin-item { text-align: center; }
+.fin-num { font-size: 48px; font-weight: 900; color: #00e5ff; letter-spacing: 2px;
+  text-shadow: 0 0 20px #00e5ff88; }
+.fin-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; letter-spacing: 2px; }
+
+/* About with image */
+.about-section { position: relative; max-width: 100%; }
+.about-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: -2; opacity: 0.12;
+}
+.about-inner { max-width: 1200px; margin: 0 auto; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.about-img {
+  width: 100%; border-radius: 8px; border: 1px solid rgba(0,229,255,0.2);
+  box-shadow: 0 0 30px rgba(0,229,255,0.1);
+}
+.about-content {
+  background: rgba(0,5,20,0.8); border: 1px solid rgba(0,229,255,0.15);
+  border-radius: 4px; padding: 40px;
+  line-height: 2; font-size: 15px; color: rgba(255,255,255,0.75);
+}
+
+/* Contact */
+.contact-form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.form-input, .form-textarea {
+  background: rgba(0,5,20,0.9); border: 1px solid rgba(0,229,255,0.25);
+  color: #fff; padding: 14px 18px; font-size: 14px; font-family: "Microsoft YaHei", sans-serif;
+  border-radius: 2px; outline: none; transition: border-color .3s, box-shadow .3s;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: #00e5ff; box-shadow: 0 0 12px #00e5ff44;
+}
+.form-textarea { height: 140px; resize: vertical; }
+.form-btn {
+  background: linear-gradient(90deg, #00e5ff, #bf00ff);
+  color: #000; font-weight: 900; font-size: 16px; letter-spacing: 4px;
+  padding: 16px; border: none; cursor: pointer; border-radius: 2px;
+  transition: opacity .3s, box-shadow .3s;
+}
+.form-btn:hover { opacity: .88; box-shadow: 0 0 30px #00e5ff88; }
+
+.footer {
+  position: relative; z-index: 1; text-align: center; padding: 40px;
+  border-top: 1px solid rgba(0,229,255,0.1);
+  font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 16px; }
+  .nav-links { display: none; }
+  .section { padding: 60px 16px; }
+  .cards-grid, .tech-grid, .strategy-cards, .sat-grid { grid-template-columns: 1fr; }
+  .compete-images { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .financials { gap: 20px; }
+  .compete-table { font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav class="navbar">
+  <div class="nav-logo">APOGEE</div>
+  <ul class="nav-links">
+    <li><a href="#products">火箭产品</a></li>
+    <li><a href="#compete">竞品对标</a></li>
+    <li><a href="#satellite">卫星业务</a></li>
+    <li><a href="#tech">核心技术</a></li>
+    <li><a href="#strategy">战略布局</a></li>
+    <li><a href="#financial">财务</a></li>
+    <li><a href="#about">关于</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <img class="hero-bg-img" src="assets/images/hero-bg.jpg" alt="Space Launch">
+  <div class="hero-overlay"></div>
+  <div class="hero-title">APOGEE</div>
+  <div class="glitch-line"></div>
+  <div class="hero-sub">远地点太空科技 · APOGEE SPACE TECHNOLOGY</div>
+  <div class="hero-tagline">垂直整合 · 可回收复用 · 推进人类文明边界</div>
+</div>
+
+<!-- 火箭产品 -->
+<section class="section" id="products">
+  <h2 class="section-title">火箭产品</h2>
+  <div class="cards-grid">
+    <div class="card">
+      <img class="card-img" src="assets/images/rocket-qn1.jpg" alt="APOGEE-QN1">
+      <div class="card-body">
+        <div class="card-title">APOGEE-QN1</div>
+        <div class="card-subtitle">猎星者 · LIGHT</div>
+        <div class="card-desc">轻型快速响应火箭，专注小卫星专车发射，72小时机动部署，陆基垂直回收。</div>
+        <div class="card-stats">
+          <span class="stat-chip">LEO 300-500kg</span>
+          <span class="stat-chip">高30m</span>
+          <span class="stat-chip">单台发动机</span>
+          <span class="stat-chip">$300万/发</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="assets/images/rocket-qn5.jpg" alt="APOGEE-QN5">
+      <div class="card-body">
+        <div class="card-title">APOGEE-QN5</div>
+        <div class="card-subtitle">苍穹号 · MEDIUM</div>
+        <div class="card-desc">中型主力复用火箭，9台液氧甲烷发动机，海上平台垂直软着陆回收，对标猎鹰9号。</div>
+        <div class="card-stats">
+          <span class="stat-chip">LEO 3-6吨</span>
+          <span class="stat-chip">高70m</span>
+          <span class="stat-chip">9台发动机</span>
+          <span class="stat-chip">$4000万/发</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <img class="card-img" src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20">
+      <div class="card-body">
+        <div class="card-title">APOGEE-QN20</div>
+        <div class="card-subtitle">月神 · HEAVY</div>
+        <div class="card-desc">重型深空运载火箭，27台发动机（3×9），陆地+海上双回收方案，对标猎鹰重型。</div>
+        <div class="card-stats">
+          <span class="stat-chip">LEO 20-30吨</span>
+          <span class="stat-chip">高110m</span>
+          <span class="stat-chip">27台发动机</span>
+          <span class="stat-chip">$8000万/发</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 竞品对标 · 星舰V4 -->
+<section class="section compete-section" id="compete">
+  <div class="compete-inner">
+    <h2 class="section-title">竞品对标 · 星舰V4</h2>
+    <div class="compete-intro">
+      2026年11月24日，SpaceX发布星舰V4全新升级方案。星舰V4在V3基础上进行了全面强化——飞船上面级加长40%、推进剂装载量提升60%+、发动机增至9台、LEO可复用运力目标200吨。这是我们必须正视的竞争态势，也是我们错位竞争战略的核心参照。
+    </div>
+
+    <div class="compete-images">
+      <div class="compete-img-card v4">
+        <img src="assets/images/starship-v4.jpg" alt="Starship V4">
+        <div class="label">
+          SpaceX 星舰 V4
+          <div class="spec">高度 150m · LEO 200吨 · 9台猛禽 · 2027首飞</div>
+        </div>
+      </div>
+      <div class="compete-img-card ours">
+        <img src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20">
+        <div class="label">
+          APOGEE-QN20 月神
+          <div class="spec">高度 110m · LEO 20-30吨 · 27台发动机 · 中国市场独占</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compete-table-wrap">
+      <table class="compete-table">
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th class="v4-col">星舰V4 (SpaceX)</th>
+            <th>APOGEE-QN20</th>
+            <th>APOGEE-QN5</th>
+            <th>APOGEE-QN1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>整箭高度</td><td class="highlight">~150m</td><td>110m</td><td>70m</td><td>30m</td></tr>
+          <tr><td>LEO运力(可复用)</td><td class="highlight">200吨</td><td>20-30吨</td><td>3-6吨</td><td>300-500kg</td></tr>
+          <tr><td>发动机(上面级/芯级)</td><td>9台(上面级)</td><td class="our-highlight">27台(芯级)</td><td>9台(芯级)</td><td>1台</td></tr>
+          <tr><td>首飞时间</td><td>2027年</td><td>第36个月</td><td>第24个月</td><td class="our-highlight">第12个月</td></tr>
+          <tr><td>回收方式</td><td>筷子夹(机械臂)</td><td>陆基+海上</td><td>海上平台</td><td>陆基垂直</td></tr>
+          <tr><td>复用周期</td><td class="highlight">小时级(目标)</td><td>72小时</td><td>72小时</td><td>72小时</td></tr>
+          <tr><td>发射频次(目标)</td><td class="highlight">日30+次(2030)</td><td>年产10发</td><td>年产10发</td><td>快速响应</td></tr>
+          <tr><td>单次发射成本</td><td>$1000-2000万</td><td>$8000万</td><td>$4000万</td><td class="our-highlight">$300万</td></tr>
+          <tr><td>每公斤成本</td><td class="highlight">$500-1000</td><td>$2700-4000</td><td>$6700-13000</td><td>$6000-10000</td></tr>
+          <tr><td>中国市场准入</td><td style="color:#ff006e">❌ 无法进入</td><td class="our-highlight">✅ 独占</td><td class="our-highlight">✅ 独占</td><td class="our-highlight">✅ 独占</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="strategy-cards">
+      <div class="strategy-card v4">
+        <h4>🚂 星舰 = 太空列车</h4>
+        <p>大运力批量运输，200吨级运力碾压一切。2030年日发射30+次的目标一旦实现，全球发射市场将被重塑。深空运输（月球/火星）将优先被SpaceX占据。</p>
+      </div>
+      <div class="strategy-card ours">
+        <h4>📦 我们 = 太空快递</h4>
+        <p>快速灵活响应，72小时发射准备——这是SpaceX都做不到的差异化能力。聚焦中国这个SpaceX无法触及的市场，在3-5年窗口期内建立先发优势。</p>
+      </div>
+      <div class="strategy-card ours">
+        <h4>🎯 错位竞争策略</h4>
+        <p>不与星舰正面比运力。SpaceX不会进入中国，而中国商业发射需求缺口巨大。我们的定位：在中国市场建立"可回收+快速响应"的绝对优势。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 卫星业务 -->
+<section class="section sat-section" id="satellite">
+  <img class="sat-bg" src="assets/images/satellite-constellation.jpg" alt="">
+  <div class="sat-inner">
+    <h2 class="section-title">卫星业务</h2>
+    <div class="sat-grid">
+      <div class="sat-card">
+        <div class="sat-card-icon">🛰️</div>
+        <div class="sat-card-title">低轨宽带星座</div>
+        <div class="sat-card-desc">提供低轨宽带互联网卫星星座建设与运营服务，覆盖全球任意位置的高速接入。</div>
+      </div>
+      <div class="sat-card">
+        <div class="sat-card-icon">🔭</div>
+        <div class="sat-card-title">遥感星座</div>
+        <div class="sat-card-desc">亚米级光学与SAR合成孔径雷达卫星星座，提供实时对地观测与数据分析服务。</div>
+      </div>
+      <div class="sat-card">
+        <div class="sat-card-icon">📡</div>
+        <div class="sat-card-title">物联网星座</div>
+        <div class="sat-card-desc">低功耗广域物联网卫星网络，服务于远洋航运、极地科考、沙漠勘探等场景。</div>
+      </div>
+      <div class="sat-card">
+        <div class="sat-card-icon">🗺️</div>
+        <div class="sat-card-title">导航增强</div>
+        <div class="sat-card-desc">高精度定位增强服务，厘米级实时定位，支持自动驾驶与精密农业应用。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 核心技术 -->
+<section class="section" id="tech">
+  <h2 class="section-title">核心技术</h2>
+  <div class="tech-grid">
+    <div class="tech-item">
+      <img class="tech-item-img" src="assets/images/tech-engine.jpg" alt="Engine">
+      <div class="tech-item-body">
+        <h3>全流量分级燃烧发动机</h3>
+        <p>液氧甲烷FFSC循环，海平面推力200吨，真空比冲370s+，30次以上启动寿命，对标猛禽。</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <img class="tech-item-img" src="assets/images/tech-recovery.jpg" alt="Recovery">
+      <div class="tech-item-body">
+        <h3>可回收复用</h3>
+        <p>栅格舵气动减速+反推垂直回收，一子级重复使用15次以上，72小时快速复用流程。</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <img class="tech-item-img" src="assets/images/tech-3dprint.jpg" alt="3D Print">
+      <div class="tech-item-body">
+        <h3>3D打印制造</h3>
+        <p>燃料箱体/涡轮泵/喷油器全面3D打印，零件数减少60%，制造周期缩短60%，减重30%。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 战略布局 -->
+<section class="section" id="strategy">
+  <h2 class="section-title">战略布局</h2>
+  <ul class="strategy-list">
+    <li>
+      <span class="phase-badge">Phase 1 · 2026-2027</span>
+      🚀 QN-1首飞+回收验证，在国内立住"可回收"标签<br>
+      <span style="color:#ff006e;font-size:12px">▸ 外部参照：星舰V4计划2027年首飞</span>
+    </li>
+    <li>
+      <span class="phase-badge">Phase 2 · 2027-2028</span>
+      🛸 QN-5首飞+商业发射，海上回收攻关，卫星OEM订单落地<br>
+      <span style="color:#ff006e;font-size:12px">▸ 对标星舰V4首飞窗口，抢占中国商业发射市场</span>
+    </li>
+    <li>
+      <span class="phase-badge">Phase 3 · 2029-2030</span>
+      🌙 QN-20重型箭首飞，30星遥感星座部署，300+星在轨运营
+    </li>
+    <li>
+      <span class="phase-badge">Phase 4 · 2030+</span>
+      🌍 高频复用体系建成，深空探索启动，IPO登陆资本市场
+    </li>
+    <li>💰 3年融资10亿，第7-8年实现盈利，10年内IPO或并购退出</li>
+    <li>🏭 垂直整合闭环：自造火箭 → 自发卫星 → 卫星应用变现</li>
+  </ul>
+</section>
+
+<!-- 财务 -->
+<section class="section" id="financial">
+  <h2 class="section-title">核心财务</h2>
+  <div class="financials">
+    <div class="fin-item"><div class="fin-num">10亿</div><div class="fin-label">3年融资目标（元）</div></div>
+    <div class="fin-item"><div class="fin-num">72h</div><div class="fin-label">快速发射准备</div></div>
+    <div class="fin-item"><div class="fin-num">300+</div><div class="fin-label">在轨卫星目标（颗）</div></div>
+    <div class="fin-item"><div class="fin-num">Y7-8</div><div class="fin-label">预计盈利年份</div></div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section class="section about-section" id="about">
+  <img class="about-bg" src="assets/images/about-team.jpg" alt="">
+  <div class="about-inner">
+    <h2 class="section-title">关于 APOGEE</h2>
+    <div class="about-grid">
+      <div>
+        <img class="about-img" src="assets/images/about-team.jpg" alt="APOGEE Mission Control">
+      </div>
+      <div class="about-content">
+        APOGEE（远地点太空科技）成立于2025年，总部位于北京，是一家致力于商业太空运输与卫星服务的创新型企业。核心团队具备航天科技、科工双央企背景，拥有完整的运载火箭研制链条经验。
+        <br><br>
+        我们的使命是：通过垂直整合+可回收复用技术，打造中国版太空运输体系，在SpaceX未进入的中国市场建立先发优势。
+        <br><br>
+        产品线覆盖QN-1（小型快速响应）/ QN-5（中型主力）/ QN-20（重型深空）三型可回收运载火箭，以及遥感+通信商业卫星星座。
+        <br><br>
+        APOGEE 名称来源于航天轨道力学中的远地点（Apogee）——飞行器距地球最远的轨道点，象征着人类探索未知边界的最高远见与最强决心。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section class="section" id="contact">
+  <h2 class="section-title">联系我们</h2>
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('消息已发送！');">
+    <input class="form-input" type="text" placeholder="姓名 / Name" required>
+    <input class="form-input" type="email" placeholder="邮箱 / Email" required>
+    <input class="form-input" type="text" placeholder="公司 / Company">
+    <textarea class="form-textarea" placeholder="留言内容 / Message" required></textarea>
+    <button class="form-btn" type="submit">发送消息</button>
+  </form>
+</section>
+
+<footer class="footer">
+  APOGEE SPACE TECHNOLOGY &copy; 2026 &nbsp;|&nbsp; 远地点太空科技 &nbsp;|&nbsp; ALL RIGHTS RESERVED
+</footer>
+
+<script>
+(function(){
+  var canvas = document.getElementById('bg');
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for (var i = 0; i < 200; i++) {
+    particles.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+      size: Math.random() * 1.5 + 0.3, alpha: Math.random() * 0.8 + 0.2,
+      color: ['#00e5ff','#bf00ff','#ff006e'][Math.floor(Math.random()*3)]
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (var i = 0; i < particles.length; i++) {
+      for (var j = i+1; j < particles.length; j++) {
+        var dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 100) {
+          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = '#00e5ff';
+          ctx.globalAlpha = (1 - dist/100) * 0.12; ctx.lineWidth = 0.5; ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
