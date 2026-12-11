@@ -1,114 +1,280 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APOGEE 远地点太空科技 - 商业航天集团</title>
+<meta name="description" content="APOGEE（远地点太空科技）专注可回收运载火箭与商业卫星星座，产品线覆盖 QN-1 / QN-5 / QN-20，以垂直整合与 72 小时快速复用构建中国商业航天运输体系。">
+<meta name="theme-color" content="#000005">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APOGEE 远地点太空科技 - 商业航天集团">
+<meta property="og:description" content="垂直整合 · 可回收复用 · 72小时快速响应，打造中国版太空运输体系。">
+<meta property="og:image" content="https://huangwei361.github.io/apogee-website/assets/images/hero-bg.jpg">
+<meta property="og:url" content="https://huangwei361.github.io/apogee-website/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5ff'/%3E%3Cstop offset='1' stop-color='%23ff006e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23000005'/%3E%3Cpath d='M32 7 L45 41 L32 34 L19 41 Z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='49' r='3.5' fill='%2300e5ff'/%3E%3C/svg%3E">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  background: #000005;
-  color: #fff;
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-  overflow-x: hidden;
+:root {
+  --cyan: #00e5ff;
+  --purple: #bf00ff;
+  --pink: #ff006e;
+  --bg: #000005;
+  --panel: rgba(0,5,20,0.85);
+  --line: rgba(0,229,255,0.18);
+  --text-dim: rgba(255,255,255,0.65);
 }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--bg);
+  color: #fff;
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::selection { background: rgba(0,229,255,0.35); color: #fff; }
+img { max-width: 100%; }
 canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
+.skip-link {
+  position: fixed; top: -60px; left: 16px; z-index: 300;
+  background: var(--cyan); color: #000; padding: 10px 16px;
+  font-size: 13px; font-weight: 700; border-radius: 2px; text-decoration: none;
+  transition: top .25s;
+}
+.skip-link:focus { top: 10px; }
+
+/* ===== Scroll progress ===== */
+#progress-bar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 2px; z-index: 220;
+  background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
+  transform: scaleX(0); transform-origin: 0 50%;
+  box-shadow: 0 0 10px rgba(0,229,255,0.7);
+  will-change: transform;
+}
+
+/* ===== Navbar ===== */
 .navbar {
-  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 210;
+  background: rgba(0,0,5,0.55);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,229,255,0.25);
+  display: flex; align-items: center; padding: 0 40px; height: 68px;
+  transition: height .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.navbar.scrolled {
+  height: 56px;
   background: rgba(0,0,5,0.92);
-  border-bottom: 1px solid #00e5ff;
-  box-shadow: 0 0 18px #00e5ff44, 0 0 8px #bf00ff44;
-  display: flex; align-items: center; padding: 0 40px; height: 60px;
+  box-shadow: 0 0 18px rgba(0,229,255,0.25), 0 0 8px rgba(191,0,255,0.25);
 }
 .nav-logo {
   font-size: 22px; font-weight: 900; letter-spacing: 4px;
   background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  margin-right: auto;
+  background-clip: text;
+  margin-right: auto; cursor: pointer; user-select: none;
+  transition: filter .3s;
+  border: 0; background-color: transparent; font-family: inherit;
 }
-.nav-links { display: flex; gap: 24px; list-style: none; }
+.nav-logo:hover { filter: drop-shadow(0 0 10px rgba(0,229,255,0.7)); }
+.nav-links { display: flex; gap: 26px; list-style: none; }
 .nav-links a {
-  color: #00e5ff; text-decoration: none; font-size: 13px;
-  letter-spacing: 1px; transition: color .3s, text-shadow .3s;
+  position: relative; color: rgba(0,229,255,0.85); text-decoration: none;
+  font-size: 13px; letter-spacing: 1px; padding: 6px 0;
+  transition: color .3s, text-shadow .3s;
 }
-.nav-links a:hover { color: #ff006e; text-shadow: 0 0 10px #ff006e; }
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, #00e5ff, #ff006e);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .35s ease;
+}
+.nav-links a:hover, .nav-links a.active { color: #ff006e; text-shadow: 0 0 10px rgba(255,0,110,0.8); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
-/* Hero with background image */
+/* Hamburger */
+.nav-toggle {
+  display: none; width: 40px; height: 40px; border: 1px solid rgba(0,229,255,0.35);
+  background: rgba(0,229,255,0.05); border-radius: 3px; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  transition: border-color .3s, box-shadow .3s;
+}
+.nav-toggle span {
+  display: block; width: 20px; height: 2px; background: var(--cyan);
+  transition: transform .3s, opacity .3s;
+  box-shadow: 0 0 6px rgba(0,229,255,0.8);
+}
+.nav-toggle:hover { border-color: var(--pink); box-shadow: 0 0 12px rgba(255,0,110,0.4); }
+body.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 205;
+  background: rgba(0,0,5,0.97);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+body.menu-open .mobile-menu { opacity: 1; visibility: visible; }
+.mobile-menu a {
+  color: rgba(255,255,255,0.85); text-decoration: none; font-size: 20px;
+  letter-spacing: 4px; padding: 12px 20px;
+  border-bottom: 1px solid rgba(0,229,255,0.12);
+  opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .4s, color .3s;
+}
+.mobile-menu a:hover, .mobile-menu a:focus { color: var(--cyan); }
+body.menu-open .mobile-menu a { opacity: 1; transform: translateY(0); }
+body.menu-open .mobile-menu a:nth-child(1) { transition-delay: .05s; }
+body.menu-open .mobile-menu a:nth-child(2) { transition-delay: .1s; }
+body.menu-open .mobile-menu a:nth-child(3) { transition-delay: .15s; }
+body.menu-open .mobile-menu a:nth-child(4) { transition-delay: .2s; }
+body.menu-open .mobile-menu a:nth-child(5) { transition-delay: .25s; }
+body.menu-open .mobile-menu a:nth-child(6) { transition-delay: .3s; }
+body.menu-open .mobile-menu a:nth-child(7) { transition-delay: .35s; }
+body.menu-open .mobile-menu a:nth-child(8) { transition-delay: .4s; }
+
+/* ===== Hero ===== */
 .hero {
   position: relative; z-index: 1;
-  height: 100vh; display: flex; flex-direction: column;
+  height: 100vh; min-height: 620px;
+  display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center;
+  padding: 0 24px; overflow: hidden;
 }
 .hero-bg-img {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  object-fit: cover; z-index: -2;
+  object-fit: cover; z-index: -3;
+  transform: scale(1.06);
+  will-change: transform;
+  animation: hero-zoom 24s ease-in-out infinite alternate;
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.12); }
 }
 .hero-overlay {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, rgba(0,0,5,0.3) 0%, rgba(0,0,5,0.4) 40%, rgba(0,0,5,0.6) 70%, rgba(0,0,5,0.95) 100%);
-  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(0,229,255,0.08), transparent 55%),
+    linear-gradient(180deg, rgba(0,0,5,0.35) 0%, rgba(0,0,5,0.4) 45%, rgba(0,0,5,0.65) 72%, rgba(0,0,5,0.98) 100%);
+  z-index: -2;
+}
+.hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px;
+  background: linear-gradient(transparent, var(--bg)); z-index: -1; pointer-events: none;
 }
 .hero-title {
   font-size: clamp(64px, 12vw, 160px); font-weight: 900; letter-spacing: 16px;
   background: linear-gradient(135deg, #00e5ff 0%, #bf00ff 50%, #ff006e 100%);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 30px #00e5ff88) drop-shadow(0 0 60px #bf00ff55);
-  animation: glow-pulse 3s ease-in-out infinite alternate;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(0,229,255,0.53)) drop-shadow(0 0 60px rgba(191,0,255,0.33));
+  animation: glow-pulse 3s ease-in-out infinite alternate, hero-in 1s cubic-bezier(.2,.7,.3,1) both;
 }
 @keyframes glow-pulse {
-  0%   { filter: drop-shadow(0 0 20px #00e5ff88) drop-shadow(0 0 40px #bf00ff44); }
-  100% { filter: drop-shadow(0 0 40px #00e5ffcc) drop-shadow(0 0 80px #bf00ff88); }
+  0%   { filter: drop-shadow(0 0 20px rgba(0,229,255,0.53)) drop-shadow(0 0 40px rgba(191,0,255,0.27)); }
+  100% { filter: drop-shadow(0 0 40px rgba(0,229,255,0.8)) drop-shadow(0 0 80px rgba(191,0,255,0.53)); }
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 .hero-sub {
   margin-top: 20px; font-size: clamp(14px, 2vw, 22px);
-  color: #00e5ff; letter-spacing: 6px; opacity: .85; text-shadow: 0 0 12px #00e5ff;
+  color: #00e5ff; letter-spacing: 6px; opacity: .9; text-shadow: 0 0 12px #00e5ff;
+  animation: hero-in 1s .15s cubic-bezier(.2,.7,.3,1) both;
 }
 .hero-tagline {
-  margin-top: 16px; font-size: 16px; color: #bf00ff;
-  letter-spacing: 3px; opacity: .8;
+  margin-top: 16px; font-size: clamp(12px, 1.6vw, 16px); color: #bf00ff;
+  letter-spacing: 3px; opacity: .85;
+  animation: hero-in 1s .3s cubic-bezier(.2,.7,.3,1) both;
 }
 .glitch-line {
   width: 120px; height: 2px;
   background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
   margin: 30px auto; box-shadow: 0 0 10px #00e5ff;
+  animation: hero-in 1s .25s cubic-bezier(.2,.7,.3,1) both;
+}
+.hero-actions {
+  display: flex; gap: 18px; margin-top: 8px; flex-wrap: wrap; justify-content: center;
+  animation: hero-in 1s .45s cubic-bezier(.2,.7,.3,1) both;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 34px; font-size: 14px; letter-spacing: 3px; font-weight: 700;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: transform .3s, box-shadow .3s, background .3s, color .3s, border-color .3s;
+}
+.btn-primary {
+  background: linear-gradient(90deg, #00e5ff, #bf00ff); color: #000;
+  border: 1px solid transparent;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(0,229,255,0.55), 0 6px 24px rgba(191,0,255,0.35); }
+.btn-ghost {
+  background: rgba(0,229,255,0.04); color: #00e5ff;
+  border: 1px solid rgba(0,229,255,0.45);
+}
+.btn-ghost:hover { transform: translateY(-3px); border-color: #ff006e; color: #ff006e; box-shadow: 0 0 24px rgba(255,0,110,0.35); }
+
+.scroll-cue {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(0,229,255,0.65); font-size: 10px; letter-spacing: 3px;
+  animation: hero-in 1s .7s both;
+  text-decoration: none;
+}
+.scroll-cue .mouse {
+  width: 22px; height: 34px; border: 1px solid rgba(0,229,255,0.55);
+  border-radius: 11px; position: relative;
+}
+.scroll-cue .mouse::after {
+  content: ''; position: absolute; top: 6px; left: 50%; width: 3px; height: 7px;
+  margin-left: -1.5px; background: var(--cyan); border-radius: 2px;
+  animation: wheel 1.6s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--cyan);
+}
+@keyframes wheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(12px); opacity: 0; }
 }
 
-/* Parallax background sections */
+/* ===== Parallax band ===== */
 .parallax-bg {
   position: relative; z-index: 1;
-  height: 50vh; min-height: 350px;
+  height: 52vh; min-height: 360px;
   display: flex; align-items: center; justify-content: center;
-  overflow: hidden; text-align: center;
+  overflow: hidden; text-align: center; padding: 0 24px;
 }
 .parallax-bg-img {
-  position: absolute; top: -20%; left: 0; width: 100%; height: 140%;
-  object-fit: cover; z-index: -2;
-  will-change: transform;
+  position: absolute; top: -18%; left: 0; width: 100%; height: 136%;
+  object-fit: cover; z-index: -2; will-change: transform;
 }
 .parallax-overlay {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(180deg, rgba(0,0,5,0.6) 0%, rgba(0,0,5,0.3) 50%, rgba(0,0,5,0.6) 100%);
+  background: linear-gradient(180deg, rgba(0,0,5,0.6) 0%, rgba(0,0,5,0.25) 50%, rgba(0,0,5,0.6) 100%);
   z-index: -1;
 }
 .parallax-text {
   font-size: clamp(24px, 4vw, 48px); font-weight: 700;
   letter-spacing: 8px; color: #fff;
-  text-shadow: 0 0 30px #00e5ff88, 0 0 60px #bf00ff44;
+  text-shadow: 0 0 30px rgba(0,229,255,0.53), 0 0 60px rgba(191,0,255,0.27);
   max-width: 800px; line-height: 1.6;
 }
 .parallax-text small {
-  display: block; font-size: 14px; letter-spacing: 4px;
-  color: #00e5ff; opacity: .7; margin-top: 12px;
-  font-weight: 400;
+  display: block; font-size: 13px; letter-spacing: 4px;
+  color: #00e5ff; opacity: .75; margin-top: 14px; font-weight: 400;
 }
 
-.section { position: relative; z-index: 1; padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+/* ===== Sections ===== */
+.section { position: relative; z-index: 1; padding: 110px 40px; max-width: 1200px; margin: 0 auto; }
 .section-title {
-  font-size: 36px; font-weight: 900; letter-spacing: 4px; text-align: center; margin-bottom: 60px;
+  font-size: 36px; font-weight: 900; letter-spacing: 4px; text-align: center; margin-bottom: 64px;
   background: linear-gradient(90deg, #00e5ff, #bf00ff);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px #00e5ff88);
+  background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(0,229,255,0.53));
 }
 .section-title::after {
   content: ''; display: block; width: 80px; height: 2px;
@@ -116,10 +282,24 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
   margin: 14px auto 0; box-shadow: 0 0 8px #00e5ff;
 }
 
-/* Rocket cards with images */
+/* reveal */
+[data-reveal] {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  transition-delay: var(--delay, 0s);
+  will-change: opacity, transform;
+}
+[data-reveal].visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* ===== Cards ===== */
 .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
 .card {
-  background: rgba(0,5,20,0.85); border: 1px solid rgba(0,229,255,0.18);
+  background: var(--panel); border: 1px solid var(--line);
   border-radius: 4px; overflow: hidden;
   transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
   position: relative;
@@ -129,25 +309,33 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
   background: linear-gradient(90deg, #00e5ff, #bf00ff, #ff006e);
   opacity: 0; transition: opacity .35s; z-index: 2;
 }
-.card:hover { transform: translateY(-10px); border-color: #00e5ff; }
-.card:hover::before { opacity: 1; }
-.card:hover { box-shadow: 0 0 30px #00e5ff44, 0 8px 40px rgba(0,0,0,0.6); }
-.card-img {
-  width: 100%; height: 200px; object-fit: cover;
-  border-bottom: 1px solid rgba(0,229,255,0.15);
+.card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0,229,255,0.12), transparent 45%);
+  opacity: 0; transition: opacity .3s;
 }
+.card:hover { transform: translateY(-10px); border-color: #00e5ff; box-shadow: 0 0 30px rgba(0,229,255,0.27), 0 8px 40px rgba(0,0,0,0.6); }
+.card:hover::before, .card:hover::after { opacity: 1; }
+.card-media { overflow: hidden; }
+.card-img {
+  width: 100%; height: 200px; object-fit: cover; display: block;
+  border-bottom: 1px solid rgba(0,229,255,0.15);
+  transition: transform .6s cubic-bezier(.2,.7,.3,1), filter .6s;
+}
+.card:hover .card-img { transform: scale(1.06); filter: saturate(1.15) brightness(1.05); }
 .card-body { padding: 28px; }
-.card-icon { font-size: 32px; margin-bottom: 12px; }
 .card-title { font-size: 20px; font-weight: 700; color: #00e5ff; margin-bottom: 6px; letter-spacing: 2px; }
-.card-subtitle { font-size: 12px; color: rgba(191,0,255,0.7); letter-spacing: 2px; margin-bottom: 12px; }
-.card-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
-.card-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.card-subtitle { font-size: 12px; color: rgba(191,0,255,0.8); letter-spacing: 2px; margin-bottom: 12px; }
+.card-desc { font-size: 14px; color: var(--text-dim); line-height: 1.8; }
+.card-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .stat-chip {
   background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.2);
   padding: 4px 10px; border-radius: 3px; font-size: 11px; color: #00e5ff; letter-spacing: 1px;
+  transition: background .3s, border-color .3s;
 }
+.card:hover .stat-chip { border-color: rgba(0,229,255,0.5); background: rgba(0,229,255,0.12); }
 
-/* Competitor Section */
+/* ===== Competitor ===== */
 .compete-section { background: rgba(10,0,0,0.3); max-width: 100%; position: relative; }
 .compete-section::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
@@ -166,14 +354,18 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 .compete-img-card {
   position: relative; border-radius: 8px; overflow: hidden;
   border: 1px solid rgba(0,229,255,0.15);
+  transition: transform .35s, box-shadow .35s, border-color .35s;
 }
+.compete-img-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.5); border-color: rgba(0,229,255,0.45); }
 .compete-img-card img {
   width: 100%; height: 280px; object-fit: cover; display: block;
+  transition: transform .7s cubic-bezier(.2,.7,.3,1);
 }
+.compete-img-card:hover img { transform: scale(1.05); }
 .compete-img-card .label {
   position: absolute; bottom: 0; left: 0; right: 0;
   padding: 16px; font-size: 14px; font-weight: 700; letter-spacing: 2px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
 }
 .compete-img-card.v4 .label { color: #ff006e; }
 .compete-img-card.ours .label { color: #00e5ff; }
@@ -183,41 +375,47 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 }
 
 .compete-table-wrap {
-  max-width: 960px; margin: 0 auto 48px; overflow-x: auto;
+  max-width: 960px; margin: 0 auto 20px; overflow-x: auto;
+  border: 1px solid rgba(0,229,255,0.12); border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: rgba(0,229,255,0.4) transparent;
 }
-.compete-table {
-  width: 100%; border-collapse: collapse; font-size: 13px;
-}
+.compete-table-wrap::-webkit-scrollbar { height: 6px; }
+.compete-table-wrap::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.35); border-radius: 3px; }
+.compete-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; }
 .compete-table th {
-  background: rgba(0,229,255,0.1); color: #00e5ff; padding: 12px 16px;
+  background: rgba(0,229,255,0.1); color: #00e5ff; padding: 14px 16px;
   text-align: center; letter-spacing: 1px; border-bottom: 2px solid rgba(0,229,255,0.3);
+  white-space: nowrap;
 }
 .compete-table th:first-child { text-align: left; }
 .compete-table th.v4-col { color: #ff006e; background: rgba(255,0,110,0.08); border-bottom-color: #ff006e; }
 .compete-table td {
-  padding: 10px 16px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06);
-  color: rgba(255,255,255,0.7);
+  padding: 11px 16px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.7); white-space: nowrap;
 }
 .compete-table td:first-child { text-align: left; color: #00e5ff; font-weight: 600; }
-.compete-table tr:hover td { background: rgba(0,229,255,0.03); }
+.compete-table tbody tr { transition: background .25s; }
+.compete-table tbody tr:hover { background: rgba(0,229,255,0.05); }
 .compete-table .highlight { color: #ff006e; font-weight: 700; }
 .compete-table .our-highlight { color: #00e5ff; font-weight: 700; }
+.table-hint { display: none; text-align: center; font-size: 11px; color: rgba(0,229,255,0.5); letter-spacing: 2px; margin-bottom: 28px; }
 
 .strategy-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; }
 .strategy-card {
-  background: rgba(0,5,20,0.85); border-radius: 4px; padding: 28px 24px;
+  background: var(--panel); border-radius: 4px; padding: 28px 24px;
   border-left: 3px solid #ff006e;
-  transition: transform .3s, box-shadow .3s;
+  transition: transform .3s, box-shadow .3s, background .3s;
 }
-.strategy-card:hover { transform: translateX(6px); box-shadow: 0 0 16px #ff006e33; }
+.strategy-card:hover { transform: translateX(6px); box-shadow: 0 0 18px rgba(255,0,110,0.25); background: rgba(0,8,28,0.92); }
 .strategy-card.ours { border-left-color: #00e5ff; }
-.strategy-card.ours:hover { box-shadow: 0 0 16px #00e5ff33; }
+.strategy-card.ours:hover { box-shadow: 0 0 18px rgba(0,229,255,0.25); }
 .strategy-card h4 { font-size: 16px; margin-bottom: 8px; letter-spacing: 2px; }
 .strategy-card.v4 h4 { color: #ff006e; }
 .strategy-card.ours h4 { color: #00e5ff; }
-.strategy-card p { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+.strategy-card p { font-size: 13px; color: rgba(255,255,255,0.62); line-height: 1.85; }
 
-/* Satellite with bg image */
+/* ===== Satellite ===== */
 .sat-section { position: relative; max-width: 100%; }
 .sat-bg {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -226,51 +424,64 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 .sat-inner { max-width: 1200px; margin: 0 auto; }
 .sat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
 .sat-card {
-  background: rgba(0,5,20,0.85); border: 1px solid rgba(0,229,255,0.15);
-  border-radius: 4px; padding: 36px 28px; text-align: center;
-  transition: transform .35s ease, box-shadow .35s ease;
+  background: var(--panel); border: 1px solid rgba(0,229,255,0.15);
+  border-radius: 4px; padding: 38px 28px; text-align: center;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s;
+  position: relative; overflow: hidden;
 }
-.sat-card:hover { transform: translateY(-8px); box-shadow: 0 0 25px #bf00ff44; border-color: #00e5ff; }
-.sat-card-icon { font-size: 42px; margin-bottom: 18px; }
+.sat-card::before {
+  content: ''; position: absolute; top: -60%; left: 50%; width: 160px; height: 160px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(191,0,255,0.22), transparent 70%);
+  opacity: 0; transition: opacity .4s;
+}
+.sat-card:hover { transform: translateY(-8px); box-shadow: 0 0 28px rgba(191,0,255,0.27); border-color: #00e5ff; }
+.sat-card:hover::before { opacity: 1; }
+.sat-card-icon { font-size: 42px; margin-bottom: 18px; transition: transform .35s; }
+.sat-card:hover .sat-card-icon { transform: translateY(-4px) scale(1.08); }
 .sat-card-title { font-size: 18px; font-weight: 700; color: #00e5ff; margin-bottom: 12px; letter-spacing: 2px; }
-.sat-card-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+.sat-card-desc { font-size: 13px; color: rgba(255,255,255,0.62); line-height: 1.8; }
 
-/* Tech with images */
+/* ===== Tech ===== */
 .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
 .tech-item {
-  background: rgba(0,5,20,0.85); border: 1px solid rgba(191,0,255,0.2);
+  background: var(--panel); border: 1px solid rgba(191,0,255,0.2);
   border-radius: 4px; overflow: hidden;
-  transition: transform .35s ease, box-shadow .35s ease;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s;
 }
-.tech-item:hover { transform: translateY(-8px); box-shadow: 0 0 25px #bf00ff55; }
-.tech-item-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid rgba(191,0,255,0.15); }
+.tech-item:hover { transform: translateY(-8px); box-shadow: 0 0 28px rgba(191,0,255,0.33); border-color: rgba(191,0,255,0.55); }
+.tech-item-img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid rgba(191,0,255,0.15); transition: transform .6s cubic-bezier(.2,.7,.3,1); }
+.tech-item:hover .tech-item-img { transform: scale(1.06); }
 .tech-item-body { padding: 28px 24px; }
 .tech-item h3 { color: #bf00ff; font-size: 18px; letter-spacing: 2px; margin-bottom: 12px; }
-.tech-item p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.8; }
+.tech-item p { color: rgba(255,255,255,0.62); font-size: 13px; line-height: 1.85; }
 
-/* Strategy Timeline */
-.strategy-list { list-style: none; max-width: 820px; margin: 0 auto; }
+/* ===== Strategy timeline ===== */
+.strategy-list { list-style: none; max-width: 820px; margin: 0 auto; position: relative; }
 .strategy-list li {
   padding: 20px 28px; margin-bottom: 14px;
   background: rgba(0,5,20,0.8); border-left: 3px solid #ff006e;
-  color: rgba(255,255,255,0.8); font-size: 14px; line-height: 1.8;
-  transition: transform .3s, box-shadow .3s;
+  color: rgba(255,255,255,0.82); font-size: 14px; line-height: 1.85;
+  transition: transform .3s, box-shadow .3s, border-color .3s, background .3s;
 }
-.strategy-list li:hover { transform: translateX(8px); box-shadow: 0 0 16px #ff006e44; }
+.strategy-list li:hover { transform: translateX(8px); box-shadow: 0 0 18px rgba(255,0,110,0.27); background: rgba(0,8,28,0.92); }
 .phase-badge {
   display: inline-block; padding: 2px 10px; border-radius: 3px;
   font-size: 11px; letter-spacing: 2px; margin-right: 8px;
   background: rgba(0,229,255,0.1); color: #00e5ff; border: 1px solid rgba(0,229,255,0.25);
 }
 
-/* Financial */
-.financials { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
-.fin-item { text-align: center; }
-.fin-num { font-size: 48px; font-weight: 900; color: #00e5ff; letter-spacing: 2px;
-  text-shadow: 0 0 20px #00e5ff88; }
-.fin-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; letter-spacing: 2px; }
+/* ===== Financial ===== */
+.financials { display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; }
+.fin-item { text-align: center; min-width: 140px; }
+.fin-num {
+  font-size: 52px; font-weight: 900; color: #00e5ff; letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(0,229,255,0.53);
+  font-variant-numeric: tabular-nums;
+}
+.fin-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 8px; letter-spacing: 2px; }
 
-/* About with image */
+/* ===== About ===== */
 .about-section { position: relative; max-width: 100%; }
 .about-bg {
   position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -278,59 +489,116 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 }
 .about-inner { max-width: 1200px; margin: 0 auto; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.about-img-wrap { position: relative; border-radius: 8px; overflow: hidden; }
 .about-img {
-  width: 100%; border-radius: 8px; border: 1px solid rgba(0,229,255,0.2);
+  width: 100%; display: block; border-radius: 8px; border: 1px solid rgba(0,229,255,0.2);
   box-shadow: 0 0 30px rgba(0,229,255,0.1);
+  transition: transform .7s cubic-bezier(.2,.7,.3,1);
 }
+.about-img-wrap:hover .about-img { transform: scale(1.04); }
 .about-content {
   background: rgba(0,5,20,0.8); border: 1px solid rgba(0,229,255,0.15);
   border-radius: 4px; padding: 40px;
   line-height: 2; font-size: 15px; color: rgba(255,255,255,0.75);
 }
 
-/* Contact */
+/* ===== Contact ===== */
 .contact-form { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 .form-input, .form-textarea {
   background: rgba(0,5,20,0.9); border: 1px solid rgba(0,229,255,0.25);
-  color: #fff; padding: 14px 18px; font-size: 14px; font-family: "Microsoft YaHei", sans-serif;
+  color: #fff; padding: 14px 18px; font-size: 14px; font-family: inherit;
   border-radius: 2px; outline: none; transition: border-color .3s, box-shadow .3s;
   width: 100%;
 }
-.form-input:focus, .form-textarea:focus {
-  border-color: #00e5ff; box-shadow: 0 0 12px #00e5ff44;
-}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.3); }
+.form-input:focus, .form-textarea:focus { border-color: #00e5ff; box-shadow: 0 0 14px rgba(0,229,255,0.27); }
 .form-textarea { height: 140px; resize: vertical; }
 .form-btn {
   background: linear-gradient(90deg, #00e5ff, #bf00ff);
   color: #000; font-weight: 900; font-size: 16px; letter-spacing: 4px;
   padding: 16px; border: none; cursor: pointer; border-radius: 2px;
-  transition: opacity .3s, box-shadow .3s;
+  transition: opacity .3s, box-shadow .3s, transform .3s;
 }
-.form-btn:hover { opacity: .88; box-shadow: 0 0 30px #00e5ff88; }
+.form-btn:hover { opacity: .9; box-shadow: 0 0 30px rgba(0,229,255,0.53); transform: translateY(-2px); }
+.form-btn:active { transform: translateY(0); }
 
+.toast {
+  position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 20px);
+  background: rgba(0,20,35,0.95); color: #00e5ff;
+  border: 1px solid rgba(0,229,255,0.5); box-shadow: 0 0 24px rgba(0,229,255,0.35);
+  padding: 14px 28px; font-size: 13px; letter-spacing: 2px; border-radius: 3px;
+  opacity: 0; visibility: hidden; transition: opacity .3s, transform .3s, visibility .3s;
+  z-index: 250; pointer-events: none;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ===== Footer ===== */
 .footer {
-  position: relative; z-index: 1; text-align: center; padding: 40px;
+  position: relative; z-index: 1; text-align: center; padding: 48px 24px 40px;
   border-top: 1px solid rgba(0,229,255,0.1);
-  font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 2px;
+  font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 2px;
+}
+.footer-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.footer-links a {
+  color: rgba(0,229,255,0.55); text-decoration: none; font-size: 12px;
+  letter-spacing: 2px; transition: color .3s, text-shadow .3s;
+}
+.footer-links a:hover { color: var(--pink); text-shadow: 0 0 10px rgba(255,0,110,0.6); }
+.footer-line { width: 60px; height: 1px; margin: 0 auto 18px; background: linear-gradient(90deg, #00e5ff, #bf00ff); opacity: .5; }
+
+/* ===== Back to top ===== */
+#back-top {
+  position: fixed; right: 28px; bottom: 28px; z-index: 200;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(0,10,25,0.85); color: #00e5ff;
+  border: 1px solid rgba(0,229,255,0.45); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .3s, visibility .3s, transform .3s, box-shadow .3s, border-color .3s;
+  backdrop-filter: blur(8px);
+}
+#back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+#back-top:hover { border-color: #ff006e; color: #ff006e; box-shadow: 0 0 20px rgba(255,0,110,0.45); }
+#back-top svg { width: 18px; height: 18px; }
+
+/* focus */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid #00e5ff; outline-offset: 3px;
 }
 
-@media (max-width: 768px) {
-  .navbar { padding: 0 16px; }
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
   .nav-links { display: none; }
-  .section { padding: 60px 16px; }
+  .nav-toggle { display: flex; }
+  .navbar { padding: 0 20px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-content { padding: 30px 24px; }
+}
+@media (max-width: 768px) {
+  .section { padding: 70px 18px; }
+  .section-title { font-size: 28px; margin-bottom: 44px; }
   .cards-grid, .tech-grid, .strategy-cards, .sat-grid { grid-template-columns: 1fr; }
   .compete-images { grid-template-columns: 1fr; }
-  .about-grid { grid-template-columns: 1fr; }
-  .financials { gap: 20px; }
+  .compete-img-card img { height: 220px; }
+  .financials { gap: 28px 40px; }
+  .fin-num { font-size: 40px; }
   .compete-table { font-size: 11px; }
+  .table-hint { display: block; }
+  .hero-actions { gap: 12px; }
+  .btn { padding: 12px 24px; font-size: 13px; letter-spacing: 2px; }
+  .strategy-list li { padding: 18px 18px; }
+  #back-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+  .hero { min-height: 560px; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#products">跳到主要内容</a>
+<div id="progress-bar" aria-hidden="true"></div>
 <canvas id="bg"></canvas>
 
-<nav class="navbar">
-  <div class="nav-logo">APOGEE</div>
+<nav class="navbar" id="navbar" aria-label="主导航">
+  <button class="nav-logo" id="logo" type="button" aria-label="APOGEE 首页">APOGEE</button>
   <ul class="nav-links">
     <li><a href="#products">火箭产品</a></li>
     <li><a href="#compete">竞品对标</a></li>
@@ -341,28 +609,50 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
     <li><a href="#about">关于</a></li>
     <li><a href="#contact">联系</a></li>
   </ul>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
-<!-- Hero -->
-<div class="hero">
-  <img class="hero-bg-img" src="assets/images/hero-bg.jpg" alt="Space Launch">
-  <div class="hero-overlay"></div>
-  <div class="hero-title">APOGEE</div>
-  <div class="glitch-line"></div>
-  <div class="hero-sub">远地点太空科技 · APOGEE SPACE TECHNOLOGY</div>
-  <div class="hero-tagline">垂直整合 · 可回收复用 · 推进人类文明边界</div>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <a href="#products">火箭产品</a>
+  <a href="#compete">竞品对标</a>
+  <a href="#satellite">卫星业务</a>
+  <a href="#tech">核心技术</a>
+  <a href="#strategy">战略布局</a>
+  <a href="#financial">财务</a>
+  <a href="#about">关于</a>
+  <a href="#contact">联系</a>
 </div>
+
+<!-- Hero -->
+<header class="hero" id="top">
+  <img class="hero-bg-img" src="assets/images/hero-bg.jpg" alt="火箭发射" fetchpriority="high">
+  <div class="hero-overlay"></div>
+  <h1 class="hero-title">APOGEE</h1>
+  <div class="glitch-line"></div>
+  <p class="hero-sub">远地点太空科技 · APOGEE SPACE TECHNOLOGY</p>
+  <p class="hero-tagline">垂直整合 · 可回收复用 · 推进人类文明边界</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#products">探索火箭产品线</a>
+    <a class="btn btn-ghost" href="#contact">联系我们</a>
+  </div>
+  <a class="scroll-cue" href="#products" aria-label="向下滚动">
+    <span class="mouse"></span>
+    <span>SCROLL</span>
+  </a>
+</header>
 
 <!-- 火箭产品 -->
 <section class="section" id="products">
-  <h2 class="section-title">火箭产品</h2>
+  <h2 class="section-title" data-reveal>火箭产品</h2>
   <div class="cards-grid">
-    <div class="card">
-      <img class="card-img" src="assets/images/rocket-qn1.jpg" alt="APOGEE-QN1">
+    <article class="card" data-reveal style="--delay:.05s">
+      <div class="card-media"><img class="card-img" src="assets/images/rocket-qn1.jpg" alt="APOGEE-QN1 轻型火箭" loading="lazy" decoding="async"></div>
       <div class="card-body">
-        <div class="card-title">APOGEE-QN1</div>
+        <h3 class="card-title">APOGEE-QN1</h3>
         <div class="card-subtitle">猎星者 · LIGHT</div>
-        <div class="card-desc">轻型快速响应火箭，专注小卫星专车发射，72小时机动部署，陆基垂直回收。</div>
+        <p class="card-desc">轻型快速响应火箭，专注小卫星专车发射，72小时机动部署，陆基垂直回收。</p>
         <div class="card-stats">
           <span class="stat-chip">LEO 300-500kg</span>
           <span class="stat-chip">高30m</span>
@@ -370,13 +660,13 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
           <span class="stat-chip">$300万/发</span>
         </div>
       </div>
-    </div>
-    <div class="card">
-      <img class="card-img" src="assets/images/rocket-qn5.jpg" alt="APOGEE-QN5">
+    </article>
+    <article class="card" data-reveal style="--delay:.15s">
+      <div class="card-media"><img class="card-img" src="assets/images/rocket-qn5.jpg" alt="APOGEE-QN5 中型火箭" loading="lazy" decoding="async"></div>
       <div class="card-body">
-        <div class="card-title">APOGEE-QN5</div>
+        <h3 class="card-title">APOGEE-QN5</h3>
         <div class="card-subtitle">苍穹号 · MEDIUM</div>
-        <div class="card-desc">中型主力复用火箭，9台液氧甲烷发动机，海上平台垂直软着陆回收，对标猎鹰9号。</div>
+        <p class="card-desc">中型主力复用火箭，9台液氧甲烷发动机，海上平台垂直软着陆回收，对标猎鹰9号。</p>
         <div class="card-stats">
           <span class="stat-chip">LEO 3-6吨</span>
           <span class="stat-chip">高70m</span>
@@ -384,13 +674,13 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
           <span class="stat-chip">$4000万/发</span>
         </div>
       </div>
-    </div>
-    <div class="card">
-      <img class="card-img" src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20">
+    </article>
+    <article class="card" data-reveal style="--delay:.25s">
+      <div class="card-media"><img class="card-img" src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20 重型火箭" loading="lazy" decoding="async"></div>
       <div class="card-body">
-        <div class="card-title">APOGEE-QN20</div>
+        <h3 class="card-title">APOGEE-QN20</h3>
         <div class="card-subtitle">月神 · HEAVY</div>
-        <div class="card-desc">重型深空运载火箭，27台发动机（3×9），陆地+海上双回收方案，对标猎鹰重型。</div>
+        <p class="card-desc">重型深空运载火箭，27台发动机（3×9），陆地+海上双回收方案，对标猎鹰重型。</p>
         <div class="card-stats">
           <span class="stat-chip">LEO 20-30吨</span>
           <span class="stat-chip">高110m</span>
@@ -398,15 +688,15 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
           <span class="stat-chip">$8000万/发</span>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <!-- 视差背景 · 技术 -->
 <div class="parallax-bg">
-  <img class="parallax-bg-img" src="assets/images/section-bg-tech.jpg" alt="">
+  <img class="parallax-bg-img" src="assets/images/section-bg-tech.jpg" alt="" loading="lazy" decoding="async">
   <div class="parallax-overlay"></div>
-  <div class="parallax-text">
+  <div class="parallax-text" data-reveal>
     每一次点火，都是对极限的挑战
     <small>EVERY IGNITION PUSHES THE BOUNDARY</small>
   </div>
@@ -415,21 +705,21 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 <!-- 竞品对标 · 星舰V4 -->
 <section class="section compete-section" id="compete">
   <div class="compete-inner">
-    <h2 class="section-title">竞品对标 · 星舰V4</h2>
-    <div class="compete-intro">
+    <h2 class="section-title" data-reveal>竞品对标 · 星舰V4</h2>
+    <p class="compete-intro" data-reveal>
       2026年11月24日，SpaceX发布星舰V4全新升级方案。星舰V4在V3基础上进行了全面强化——飞船上面级加长40%、推进剂装载量提升60%+、发动机增至9台、LEO可复用运力目标200吨。这是我们必须正视的竞争态势，也是我们错位竞争战略的核心参照。
-    </div>
+    </p>
 
     <div class="compete-images">
-      <div class="compete-img-card v4">
-        <img src="assets/images/starship-v4.jpg" alt="Starship V4">
+      <div class="compete-img-card v4" data-reveal>
+        <img src="assets/images/starship-v4.jpg" alt="SpaceX 星舰 V4" loading="lazy" decoding="async">
         <div class="label">
           SpaceX 星舰 V4
           <div class="spec">高度 150m · LEO 200吨 · 9台猛禽 · 2027首飞</div>
         </div>
       </div>
-      <div class="compete-img-card ours">
-        <img src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20">
+      <div class="compete-img-card ours" data-reveal style="--delay:.12s">
+        <img src="assets/images/rocket-qn20.jpg" alt="APOGEE-QN20 月神" loading="lazy" decoding="async">
         <div class="label">
           APOGEE-QN20 月神
           <div class="spec">高度 110m · LEO 20-30吨 · 27台发动机 · 中国市场独占</div>
@@ -437,7 +727,7 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
       </div>
     </div>
 
-    <div class="compete-table-wrap">
+    <div class="compete-table-wrap" data-reveal>
       <table class="compete-table">
         <thead>
           <tr>
@@ -462,17 +752,18 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
         </tbody>
       </table>
     </div>
+    <p class="table-hint">← 左右滑动查看完整对比 →</p>
 
     <div class="strategy-cards">
-      <div class="strategy-card v4">
+      <div class="strategy-card v4" data-reveal style="--delay:.05s">
         <h4>🚂 星舰 = 太空列车</h4>
         <p>大运力批量运输，200吨级运力碾压一切。2030年日发射30+次的目标一旦实现，全球发射市场将被重塑。深空运输（月球/火星）将优先被SpaceX占据。</p>
       </div>
-      <div class="strategy-card ours">
+      <div class="strategy-card ours" data-reveal style="--delay:.15s">
         <h4>📦 我们 = 太空快递</h4>
         <p>快速灵活响应，72小时发射准备——这是SpaceX都做不到的差异化能力。聚焦中国这个SpaceX无法触及的市场，在3-5年窗口期内建立先发优势。</p>
       </div>
-      <div class="strategy-card ours">
+      <div class="strategy-card ours" data-reveal style="--delay:.25s">
         <h4>🎯 错位竞争策略</h4>
         <p>不与星舰正面比运力。SpaceX不会进入中国，而中国商业发射需求缺口巨大。我们的定位：在中国市场建立"可回收+快速响应"的绝对优势。</p>
       </div>
@@ -482,29 +773,29 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
 <!-- 卫星业务 -->
 <section class="section sat-section" id="satellite">
-  <img class="sat-bg" src="assets/images/section-bg-satellite.jpg" alt="">
+  <img class="sat-bg" src="assets/images/section-bg-satellite.jpg" alt="" loading="lazy" decoding="async">
   <div class="sat-inner">
-    <h2 class="section-title">卫星业务</h2>
+    <h2 class="section-title" data-reveal>卫星业务</h2>
     <div class="sat-grid">
-      <div class="sat-card">
+      <div class="sat-card" data-reveal style="--delay:.03s">
         <div class="sat-card-icon">🛰️</div>
-        <div class="sat-card-title">低轨宽带星座</div>
-        <div class="sat-card-desc">提供低轨宽带互联网卫星星座建设与运营服务，覆盖全球任意位置的高速接入。</div>
+        <h3 class="sat-card-title">低轨宽带星座</h3>
+        <p class="sat-card-desc">提供低轨宽带互联网卫星星座建设与运营服务，覆盖全球任意位置的高速接入。</p>
       </div>
-      <div class="sat-card">
+      <div class="sat-card" data-reveal style="--delay:.1s">
         <div class="sat-card-icon">🔭</div>
-        <div class="sat-card-title">遥感星座</div>
-        <div class="sat-card-desc">亚米级光学与SAR合成孔径雷达卫星星座，提供实时对地观测与数据分析服务。</div>
+        <h3 class="sat-card-title">遥感星座</h3>
+        <p class="sat-card-desc">亚米级光学与SAR合成孔径雷达卫星星座，提供实时对地观测与数据分析服务。</p>
       </div>
-      <div class="sat-card">
+      <div class="sat-card" data-reveal style="--delay:.17s">
         <div class="sat-card-icon">📡</div>
-        <div class="sat-card-title">物联网星座</div>
-        <div class="sat-card-desc">低功耗广域物联网卫星网络，服务于远洋航运、极地科考、沙漠勘探等场景。</div>
+        <h3 class="sat-card-title">物联网星座</h3>
+        <p class="sat-card-desc">低功耗广域物联网卫星网络，服务于远洋航运、极地科考、沙漠勘探等场景。</p>
       </div>
-      <div class="sat-card">
+      <div class="sat-card" data-reveal style="--delay:.24s">
         <div class="sat-card-icon">🗺️</div>
-        <div class="sat-card-title">导航增强</div>
-        <div class="sat-card-desc">高精度定位增强服务，厘米级实时定位，支持自动驾驶与精密农业应用。</div>
+        <h3 class="sat-card-title">导航增强</h3>
+        <p class="sat-card-desc">高精度定位增强服务，厘米级实时定位，支持自动驾驶与精密农业应用。</p>
       </div>
     </div>
   </div>
@@ -512,24 +803,24 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
 <!-- 核心技术 -->
 <section class="section" id="tech">
-  <h2 class="section-title">核心技术</h2>
+  <h2 class="section-title" data-reveal>核心技术</h2>
   <div class="tech-grid">
-    <div class="tech-item">
-      <img class="tech-item-img" src="assets/images/tech-engine.jpg" alt="Engine">
+    <div class="tech-item" data-reveal style="--delay:.05s">
+      <img class="tech-item-img" src="assets/images/tech-engine.jpg" alt="液氧甲烷发动机" loading="lazy" decoding="async">
       <div class="tech-item-body">
         <h3>全流量分级燃烧发动机</h3>
         <p>液氧甲烷FFSC循环，海平面推力200吨，真空比冲370s+，30次以上启动寿命，对标猛禽。</p>
       </div>
     </div>
-    <div class="tech-item">
-      <img class="tech-item-img" src="assets/images/tech-recovery.jpg" alt="Recovery">
+    <div class="tech-item" data-reveal style="--delay:.15s">
+      <img class="tech-item-img" src="assets/images/tech-recovery.jpg" alt="火箭海上回收" loading="lazy" decoding="async">
       <div class="tech-item-body">
         <h3>可回收复用</h3>
         <p>栅格舵气动减速+反推垂直回收，一子级重复使用15次以上，72小时快速复用流程。</p>
       </div>
     </div>
-    <div class="tech-item">
-      <img class="tech-item-img" src="assets/images/tech-3dprint.jpg" alt="3D Print">
+    <div class="tech-item" data-reveal style="--delay:.25s">
+      <img class="tech-item-img" src="assets/images/tech-3dprint.jpg" alt="3D打印制造" loading="lazy" decoding="async">
       <div class="tech-item-body">
         <h3>3D打印制造</h3>
         <p>燃料箱体/涡轮泵/喷油器全面3D打印，零件数减少60%，制造周期缩短60%，减重30%。</p>
@@ -540,52 +831,64 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
 <!-- 战略布局 -->
 <section class="section" id="strategy">
-  <h2 class="section-title">战略布局</h2>
+  <h2 class="section-title" data-reveal>战略布局</h2>
   <ul class="strategy-list">
-    <li>
+    <li data-reveal>
       <span class="phase-badge">Phase 1 · 2026-2027</span>
       🚀 QN-1首飞+回收验证，在国内立住"可回收"标签<br>
       <span style="color:#ff006e;font-size:12px">▸ 外部参照：星舰V4计划2027年首飞</span>
     </li>
-    <li>
+    <li data-reveal>
       <span class="phase-badge">Phase 2 · 2027-2028</span>
       🛸 QN-5首飞+商业发射，海上回收攻关，卫星OEM订单落地<br>
       <span style="color:#ff006e;font-size:12px">▸ 对标星舰V4首飞窗口，抢占中国商业发射市场</span>
     </li>
-    <li>
+    <li data-reveal>
       <span class="phase-badge">Phase 3 · 2029-2030</span>
       🌙 QN-20重型箭首飞，30星遥感星座部署，300+星在轨运营
     </li>
-    <li>
+    <li data-reveal>
       <span class="phase-badge">Phase 4 · 2030+</span>
       🌍 高频复用体系建成，深空探索启动，IPO登陆资本市场
     </li>
-    <li>💰 3年融资10亿，第7-8年实现盈利，10年内IPO或并购退出</li>
-    <li>🏭 垂直整合闭环：自造火箭 → 自发卫星 → 卫星应用变现</li>
+    <li data-reveal>💰 3年融资10亿，第7-8年实现盈利，10年内IPO或并购退出</li>
+    <li data-reveal>🏭 垂直整合闭环：自造火箭 → 自发卫星 → 卫星应用变现</li>
   </ul>
 </section>
 
 <!-- 财务 -->
 <section class="section" id="financial">
-  <h2 class="section-title">核心财务</h2>
+  <h2 class="section-title" data-reveal>核心财务</h2>
   <div class="financials">
-    <div class="fin-item"><div class="fin-num">10亿</div><div class="fin-label">3年融资目标（元）</div></div>
-    <div class="fin-item"><div class="fin-num">72h</div><div class="fin-label">快速发射准备</div></div>
-    <div class="fin-item"><div class="fin-num">300+</div><div class="fin-label">在轨卫星目标（颗）</div></div>
-    <div class="fin-item"><div class="fin-num">Y7-8</div><div class="fin-label">预计盈利年份</div></div>
+    <div class="fin-item" data-reveal>
+      <div class="fin-num" data-count="10" data-suffix="亿">10亿</div>
+      <div class="fin-label">3年融资目标（元）</div>
+    </div>
+    <div class="fin-item" data-reveal style="--delay:.1s">
+      <div class="fin-num" data-count="72" data-suffix="h">72h</div>
+      <div class="fin-label">快速发射准备</div>
+    </div>
+    <div class="fin-item" data-reveal style="--delay:.2s">
+      <div class="fin-num" data-count="300" data-suffix="+">300+</div>
+      <div class="fin-label">在轨卫星目标（颗）</div>
+    </div>
+    <div class="fin-item" data-reveal style="--delay:.3s">
+      <div class="fin-num">Y7-8</div>
+      <div class="fin-label">预计盈利年份</div>
+    </div>
   </div>
 </section>
 
 <!-- 关于 -->
 <section class="section about-section" id="about">
-  <img class="about-bg" src="assets/images/about-team.jpg" alt="">
+  <img class="about-bg" src="assets/images/about-team.jpg" alt="" loading="lazy" decoding="async">
   <div class="about-inner">
-    <h2 class="section-title">关于 APOGEE</h2>
+    <h2 class="section-title" data-reveal>关于 APOGEE</h2>
     <div class="about-grid">
-      <div>
-        <img class="about-img" src="assets/images/about-team.jpg" alt="APOGEE Mission Control">
+      <div class="about-img-wrap" data-reveal>
+        <img class="about-img" src="assets/images/about-team.jpg" alt="APOGEE 任务控制中心" loading="lazy" decoding="async">
       </div>
-      <div class="about-content">
+      <div class="about-content" data-reveal style="--delay:.12s">
         APOGEE（远地点太空科技）成立于2025年，总部位于北京，是一家致力于商业太空运输与卫星服务的创新型企业。核心团队具备航天科技、科工双央企背景，拥有完整的运载火箭研制链条经验。
         <br><br>
         我们的使命是：通过垂直整合+可回收复用技术，打造中国版太空运输体系，在SpaceX未进入的中国市场建立先发优势。
@@ -600,38 +903,219 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
 
 <!-- 联系 -->
 <section class="section" id="contact">
-  <h2 class="section-title">联系我们</h2>
-  <form class="contact-form" onsubmit="event.preventDefault(); alert('消息已发送！');">
-    <input class="form-input" type="text" placeholder="姓名 / Name" required>
-    <input class="form-input" type="email" placeholder="邮箱 / Email" required>
-    <input class="form-input" type="text" placeholder="公司 / Company">
-    <textarea class="form-textarea" placeholder="留言内容 / Message" required></textarea>
+  <h2 class="section-title" data-reveal>联系我们</h2>
+  <form class="contact-form" id="contact-form" data-reveal>
+    <input class="form-input" type="text" name="name" placeholder="姓名 / Name" required autocomplete="name">
+    <input class="form-input" type="email" name="email" placeholder="邮箱 / Email" required autocomplete="email">
+    <input class="form-input" type="text" name="company" placeholder="公司 / Company" autocomplete="organization">
+    <textarea class="form-textarea" name="message" placeholder="留言内容 / Message" required></textarea>
     <button class="form-btn" type="submit">发送消息</button>
   </form>
 </section>
 
 <footer class="footer">
+  <div class="footer-links">
+    <a href="#products">火箭产品</a>
+    <a href="#compete">竞品对标</a>
+    <a href="#satellite">卫星业务</a>
+    <a href="#about">关于</a>
+    <a href="#contact">联系我们</a>
+  </div>
+  <div class="footer-line"></div>
   APOGEE SPACE TECHNOLOGY &copy; 2026 &nbsp;|&nbsp; 远地点太空科技 &nbsp;|&nbsp; ALL RIGHTS RESERVED
 </footer>
 
+<button id="back-top" type="button" aria-label="返回顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite">消息已提交，我们会尽快与您联系</div>
+
 <script>
-(function(){
-  var canvas = document.getElementById('bg');
-  var ctx = canvas.getContext('2d');
-  var particles = [];
-  var W, H;
-  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-  resize();
-  window.addEventListener('resize', resize);
-  for (var i = 0; i < 200; i++) {
-    particles.push({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
-      size: Math.random() * 1.5 + 0.3, alpha: Math.random() * 0.8 + 0.2,
-      color: ['#00e5ff','#bf00ff','#ff006e'][Math.floor(Math.random()*3)]
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var navbar = document.getElementById('navbar');
+  var progressBar = document.getElementById('progress-bar');
+  var backTop = document.getElementById('back-top');
+  var logo = document.getElementById('logo');
+  var navToggle = document.getElementById('nav-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var toast = document.getElementById('toast');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+
+  /* ---------- Scroll progress / navbar / back-top ---------- */
+  var ticking = false;
+  function onScrollFrame() {
+    var st = window.pageYOffset || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(st / max, 1) : 0) + ')';
+    if (navbar) navbar.classList.toggle('scrolled', st > 24);
+    if (backTop) backTop.classList.toggle('visible', st > 640);
+    if (!reduceMotion) updateParallax(st);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(onScrollFrame); }
+  }, { passive: true });
+
+  /* ---------- Parallax ---------- */
+  var parallaxImgs = Array.prototype.slice.call(document.querySelectorAll('.parallax-bg-img'));
+  var heroBg = document.querySelector('.hero-bg-img');
+  function updateParallax(st) {
+    if (window.innerWidth < 900) return;
+    var vh = window.innerHeight;
+    parallaxImgs.forEach(function (img) {
+      var rect = img.parentNode.getBoundingClientRect();
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      var offset = (rect.top + rect.height / 2 - vh / 2) * 0.14;
+      img.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+    });
+    if (heroBg && st < vh * 1.2) {
+      heroBg.style.transform = 'translate3d(0,' + (st * 0.28).toFixed(1) + 'px,0) scale(1.06)';
+    }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* ---------- Active nav link ---------- */
+  var linkMap = {};
+  navLinks.forEach(function (a) { linkMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) { a.classList.remove('active'); });
+        var link = linkMap[entry.target.id];
+        if (link) link.classList.add('active');
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    sections.forEach(function (s) { sectionObserver.observe(s); });
+  }
+
+  /* ---------- Counters ---------- */
+  var counted = false;
+  function animateCounter(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var duration = 1500;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+  var financialSection = document.getElementById('financial');
+  if (financialSection && 'IntersectionObserver' in window && !reduceMotion) {
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !counted) {
+          counted = true;
+          document.querySelectorAll('[data-count]').forEach(animateCounter);
+          counterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    counterObserver.observe(financialSection);
+  }
+
+  /* ---------- Mobile menu ---------- */
+  function closeMenu() {
+    document.body.classList.remove('menu-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', '打开菜单');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  function openMenu() {
+    document.body.classList.add('menu-open');
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', '关闭菜单');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  navToggle.addEventListener('click', function () {
+    document.body.classList.contains('menu-open') ? closeMenu() : openMenu();
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 960) closeMenu(); });
+
+  /* ---------- Back to top / logo ---------- */
+  backTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  logo.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- Card light follow ---------- */
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
     });
   }
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById('contact-form');
+  var toastTimer = null;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+    form.reset();
+  });
+
+  /* ---------- Starfield canvas ---------- */
+  var canvas = document.getElementById('bg');
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W, H, particles = [];
+  function resize() {
+    W = canvas.width = Math.floor(window.innerWidth * dpr);
+    H = canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  for (var i = 0; i < (reduceMotion ? 60 : 140); i++) {
+    particles.push({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.35 * dpr, vy: (Math.random() - 0.5) * 0.35 * dpr,
+      size: (Math.random() * 1.5 + 0.3) * dpr,
+      alpha: Math.random() * 0.8 + 0.2,
+      color: ['#00e5ff', '#bf00ff', '#ff006e'][Math.floor(Math.random() * 3)]
+    });
+  }
+  var running = true;
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) draw(); });
   function draw() {
+    if (!running) return;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
@@ -642,21 +1126,25 @@ canvas { position: fixed; top: 0; left: 0; z-index: 0; pointer-events: none; }
       ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.fill();
     }
     ctx.globalAlpha = 1;
-    for (var i = 0; i < particles.length; i++) {
-      for (var j = i+1; j < particles.length; j++) {
-        var dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
-        var dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 100) {
-          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = '#00e5ff';
-          ctx.globalAlpha = (1 - dist/100) * 0.12; ctx.lineWidth = 0.5; ctx.stroke();
+    for (var a = 0; a < particles.length; a++) {
+      for (var b = a + 1; b < particles.length; b++) {
+        var dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110 * dpr) {
+          ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y);
+          ctx.lineTo(particles[b].x, particles[b].y);
+          ctx.strokeStyle = '#00e5ff';
+          ctx.globalAlpha = (1 - dist / (110 * dpr)) * 0.12;
+          ctx.lineWidth = 0.5 * dpr; ctx.stroke();
         }
       }
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(draw);
+    if (!reduceMotion) window.requestAnimationFrame(draw);
   }
   draw();
+
+  onScrollFrame();
 })();
 </script>
 </body>
