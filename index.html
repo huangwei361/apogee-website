@@ -947,12 +947,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
   /* ---------- Scroll progress / navbar / back-top ---------- */
   var ticking = false;
+  var navClearedAtTop = false;
   function onScrollFrame() {
     var st = window.pageYOffset || document.documentElement.scrollTop;
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(st / max, 1) : 0) + ')';
     if (navbar) navbar.classList.toggle('scrolled', st > 24);
     if (backTop) backTop.classList.toggle('visible', st > 640);
+    if (st < 240 && !navClearedAtTop) {
+      navClearedAtTop = true;
+      navLinks.forEach(function (a) { a.classList.remove('active'); });
+    } else if (st >= 240) {
+      navClearedAtTop = false;
+    }
     if (!reduceMotion) updateParallax(st);
     ticking = false;
   }
